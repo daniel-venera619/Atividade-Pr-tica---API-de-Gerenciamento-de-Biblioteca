@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recuperar senha | MenteLendo</title>
+    <link rel="stylesheet" href="../styles/recuperarSenha.css" />
+    <script src="../scripts/recuperarSenha.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>MenteLendo</h1>
+      <h2>Prazer em cada página.</h2>
+      <h3>Vamos recuperar seu acesso à biblioteca?</h3>
+    </header>
+
+    <main class="pagina">
+      <figure class="cartao-imagem">
+        <img
+          src="../utils/Bruxa Mística e Senha Perdida.png"
+          alt="Bruxa em uma biblioteca mágica ajudando a recuperar uma senha"
+        />
+      </figure>
+
+      <section class="cartao-recuperacao" aria-labelledby="tituloRecuperacao">
+        <h2 id="tituloRecuperacao">Esqueceu sua senha?</h2>
+        <p class="mensagem-inicial">Tudo bem! Informe o e-mail usado no cadastro.</p>
+
+        <form id="formRecuperacao">
+          <label for="email">E-mail cadastrado</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            maxlength="200"
+            placeholder="voce@exemplo.com"
+            required
+          />
+          <button type="submit" id="botaoRecuperacao">Enviar link de recuperação</button>
+        </form>
+
+        <p class="aviso-recuperacao">
+          O envio do link depende do serviço de recuperação, que ainda não está disponível.
+        </p>
+        <p id="mensagemRecuperacao" role="status" aria-live="polite"></p>
+        <p class="voltar"><a href="./paginaInicial.html">Voltar para entrar</a></p>
+      </section>
+    </main>
+  </body>
+</html>

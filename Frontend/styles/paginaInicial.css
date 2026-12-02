@@ -27,25 +27,33 @@ body {
 }
 
 header {
+  width: min(850px, calc(100% - 28px));
+  margin: clamp(14px, 3vw, 22px) auto;
   padding: clamp(14px, 3vw, 22px) 20px 12px;
   text-align: center;
+  border: 1px solid rgba(255, 130, 244, 0.72);
+  border-radius: 18px;
+  background: rgba(232, 90, 181, 0.32);
+  box-shadow: 0 0 18px rgba(232, 90, 181, 0.35), 0 12px 30px rgba(49, 17, 59, 0.2);
+  backdrop-filter: blur(2px);
 }
 
 header h1,
 header h2,
 header h3 {
   margin: 0;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95);
 }
 
 header h1 {
-  color: var(--roxo);
+  color: #260a31;
   font-size: clamp(32px, 5vw, 50px);
   letter-spacing: 0.4px;
 }
 
 header h2 {
   margin-top: 5px;
-  color: var(--magenta);
+  color: #64105f;
   font-size: clamp(18px, 2.8vw, 25px);
   font-weight: 700;
 }
@@ -53,8 +61,8 @@ header h2 {
 header h3 {
   margin-top: 5px;
   font-size: clamp(12px, 1.7vw, 15px);
-  font-weight: 400;
-  color: #32183d;
+  font-weight: bold;
+  color: #24102a;
 }
 
 .pagina {
@@ -203,6 +211,22 @@ header h3 {
 #formLogin input:focus {
   border-color: var(--rosa);
   box-shadow: 0 0 0 3px rgba(232, 90, 181, 0.16);
+}
+
+.recuperar-senha {
+  display: block;
+  width: 100%;
+  padding: 2px 1px;
+  color: #7c3487;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: right;
+  text-decoration: none;
+}
+
+.recuperar-senha:hover,
+.recuperar-senha:focus-visible {
+  text-decoration: underline;
 }
 
 #formLogin button {

@@ -1,0 +1,273 @@
+:root {
+  --fundo: #fbf4fa;
+  --rosa: #e85ab5;
+  --rosa-escuro: #a82d7d;
+  --roxo: #49245f;
+  --magenta: #8f3d87;
+  --branco: #fffaff;
+  --sombra: rgba(73, 27, 92, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  color: var(--roxo);
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--fundo);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -20%;
+  background-image:
+    linear-gradient(rgba(251, 244, 250, 0.12), rgba(251, 244, 250, 0.12)),
+    url("../utils/Alohomora.png");
+
+  inset: -200%;   
+  background-repeat: repeat;
+  background-size: auto, 25vh;
+  transform: rotate(50deg);
+  pointer-events: none;
+}
+
+header {
+  width: min(850px, calc(100% - 28px));
+  margin: clamp(14px, 3vw, 22px) auto;
+  padding: clamp(14px, 3vw, 22px) 20px 12px;
+  text-align: center;
+  border: 1px solid rgba(255, 130, 244, 0.72);
+  border-radius: 18px;
+  background: rgba(232, 90, 181, 0.32);
+  box-shadow: 0 0 18px rgba(232, 90, 181, 0.35), 0 12px 30px rgba(49, 17, 59, 0.2);
+  backdrop-filter: blur(2px);
+}
+
+header h1,
+header h2,
+header h3 {
+  margin: 0;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95);
+}
+
+header h1 {
+  color: #260a31;
+  font-size: clamp(32px, 5vw, 50px);
+  letter-spacing: 0.4px;
+}
+
+header h2 {
+  margin-top: 5px;
+  color: #64105f;
+  font-size: clamp(18px, 2.8vw, 25px);
+  font-weight: 700;
+}
+
+header h3 {
+  margin-top: 5px;
+  color: #24102a;
+  font-size: clamp(12px, 1.7vw, 15px);
+  font-weight: bold;
+}
+
+.pagina {
+  width: min(1080px, calc(100% - clamp(20px, 5vw, 56px)));
+  margin: 12px auto 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 34px);
+  align-items: center;
+}
+
+.cartao-imagem {
+  height: clamp(420px, 50vw, 560px);
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid #d87ab9;
+  border-radius: 18px;
+  background: #160e24;
+  box-shadow:
+    0 18px 32px var(--sombra),
+    0 0 0 5px rgba(191, 105, 166, 0.1);
+}
+
+.cartao-imagem img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 500ms ease, filter 500ms ease;
+}
+
+.cartao-imagem:hover img {
+  transform: scale(1.025);
+  filter: saturate(1.08) contrast(1.04);
+}
+
+.cartao-cadastro {
+  width: min(460px, 100%);
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid rgba(143, 61, 135, 0.18);
+  border-radius: 14px;
+  background: rgba(255, 250, 255, 0.78);
+  box-shadow: 0 12px 28px rgba(82, 43, 89, 0.16);
+  backdrop-filter: blur(2px);
+}
+
+.cartao-cadastro h2 {
+  margin: 0 0 5px;
+  color: #392342;
+  font-size: 22px;
+}
+
+.mensagem-inicial {
+  margin: 0 0 18px;
+  color: #716477;
+  font-size: 13px;
+}
+
+#formCadastro {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: stretch;
+}
+
+#formCadastro label {
+  color: #392342;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#formCadastro input {
+  width: 100%;
+  height: 38px;
+  padding: 8px 11px;
+  border: 1px solid #d8c3d7;
+  border-radius: 8px;
+  outline: none;
+  color: var(--roxo);
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#formCadastro input:focus {
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 3px rgba(232, 90, 181, 0.16);
+}
+
+.linha-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.campo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#formCadastro button {
+  min-height: 40px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(135deg, #a54b91, #713b82);
+  box-shadow: 0 7px 14px rgba(113, 59, 130, 0.24);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+#formCadastro button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+#formCadastro button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
+#mensagemCadastro,
+.login {
+  text-align: center;
+}
+
+#mensagemCadastro {
+  min-height: 16px;
+  margin: 10px 0 4px;
+  color: var(--rosa-escuro);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.login {
+  margin: 8px 0 0;
+  color: #392342;
+  font-size: 12px;
+}
+
+.login a {
+  color: var(--rosa-escuro);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 850px) {
+  .pagina {
+    width: min(600px, calc(100% - 28px));
+    grid-template-columns: 1fr;
+  }
+
+  .cartao-imagem {
+    height: min(520px, 65vh);
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding-top: 14px;
+  }
+
+  .pagina {
+    width: calc(100% - 20px);
+    gap: 16px;
+  }
+
+  .cartao-imagem {
+    height: min(380px, 58vh);
+    min-height: 260px;
+  }
+
+  .cartao-cadastro {
+    padding: 22px 18px;
+  }
+
+  .linha-campos {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
