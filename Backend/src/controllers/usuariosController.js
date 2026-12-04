@@ -95,34 +95,6 @@ async function editar(req, res) {
     };
 };
 
-async function criar(req, res) {
-    try {
-        const {cpf, nomeCompleto, dataAniversario, email, telefone, senha} = req.body;
-        const {salt, hash} = await gerarHashSenha(senha);
-        const {iv, tag, valorCriptografado:cpfCriptografado} = criptografar(cpf);
-            
-
-        await usuariosModel.criar({
-            cpf: cpfCriptografado,
-            cpfIv: iv,
-            cpfTag: tag,
-            nomeCompleto,
-            dataAniversario,
-            email,
-            telefone,
-            senhaHash: hash,
-            senhaSalt: salt
-        });
-
-        return res.status(201).json({
-            mensagem: "Usuário criado com sucesso"
-        });
-    } catch(error) {
-        console.log(error);
-        return res.status(500).json({error: "Erro ao criar usuário"});
-    };
-};
-
 async function excluir(req, res) {
     try {
         const id = req.params.id;
@@ -192,7 +164,6 @@ module.exports = {
     buscarTodos,
     buscarPorId,
     editar,
-    criar,
     excluir,
     login
 };

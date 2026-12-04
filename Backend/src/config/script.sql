@@ -44,7 +44,9 @@ CREATE TABLE usuarios (
 	
     -- Campos estruturados para segurança de senha (Hashing + Salt)
     senha_hash BINARY(64) NOT NULL,
-    senha_salt BINARY(16) NOT NULL
+    senha_salt BINARY(16) NOT NULL,
+    
+    tipo ENUM('usuario', 'admin') NOT NULL DEFAULT 'usuario'
     
    
 );

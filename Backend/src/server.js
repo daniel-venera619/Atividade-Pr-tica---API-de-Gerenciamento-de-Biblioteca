@@ -5,11 +5,13 @@ const express = require("express");
 const app = express();
 const PORT = process.env.API_PORT;
 
+
 const autoresRoutes = require("./routes/autoresRouts");
 const emprestimosRoutes = require("./routes/emprestimomosRouts");
 const generosRoutes = require("./routes/generosRouts");
 const livrosRoutes = require("./routes/livrosRouts");
 const usuariosRoutes = require("./routes/usuariosRouts");
+const authRoutes = require("./routes/authRouts");
 
 app.use((req, res, next) => {
     res.header("Access-Control-Allow-Origin", "*");
@@ -22,8 +24,9 @@ app.use((req, res, next) => {
 
     next();
 });
-
 app.use(express.json());
+
+app.use("/auth", authRoutes);
 app.use("/autores", autoresRoutes);
 app.use("/emprestimos", emprestimosRoutes);
 app.use("/generos", generosRoutes);

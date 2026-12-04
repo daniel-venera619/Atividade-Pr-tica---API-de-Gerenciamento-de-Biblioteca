@@ -48,30 +48,27 @@ async function criar({ cpf, cpfIv, cpfTag, nomeCompleto, dataAniversario, email,
         senhaSalt
     ]);
 
-    return resultado;
+    return resultado.insertId;
 };
 
 async function editar(id, dados){
-    const camposPermitidos = [
-        "cpf",
-        "cpf_iv",
-        "cpf_tag",
-        "nome_completo",
-        "data_aniversario",
-        "email",
-        "phone_number ",
-        "senha_salt",
-        "senha_hash"
-    ];
+    const camposPermitidos = {
+        cpf: "cpf",
+        cpf_iv: "cpf_iv",
+        cpf_tag: "cpf_tag",
+        nomeCompleto: "nome_completo",
+        dataAniversario: "data_aniversario",
+        email: "email",
+        telefone: "phone_number",
+        senha_salt: "senha_salt",
+        senha_hash: "senha_hash"
+    };
     const campos = Object.keys(dados);
-    // campos.some() ---> verifica se pelo menos UM campo atende x condição
-    // camposPermitidos.Includes(campo) ---> verificar se o campo existe na lista
-    // ! ---> valor invertido 
-    if(campos.length ===0 || campos.some(campo => !camposPermitidos.includes(campo))){
+    if(campos.length ===0 || campos.some(campo => !camposPermitidos[campo])){
         throw new Error("Variaveis de atualização invalidos");
     };
 
-    const atribuicoes = campos.map(campo => `${campo} = ?`).join(",");
+    const atribuicoes = campos.map(campo => `${camposPermitidos[campo]} = ?`).join(",");
     const valores = campos.map(campo => dados[campo]);
     const sql = `
         UPDATE usuarios
