@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore o acervo do MenteLendo e descubra sua próxima leitura."
+    />
+    <title>Início | MenteLendo</title>
+    <link rel="stylesheet" href="../styles/paginaInicialUsuario.css" />
+    <script src="../scripts/paginaInicialUsuario.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecalho" id="inicio">
+      <a class="marca" href="#inicio" aria-label="MenteLendo - início">
+        <img
+          class="marca-imagem"
+          src="../utils/Emblema MenteLendo na Biblioteca.png"
+          alt=""
+        />
+        <span class="marca-texto">
+          <span class="marca-frase">Entre capas e páginas, existem desejos que merecem ser explorados.</span>
+          <span class="marca-legenda">Explore histórias, encontre novas ideias e escolha sua próxima leitura.</span>
+        </span>
+      </a>
+
+      <nav class="navegacao" aria-label="Navegação principal">
+        <a class="link-ativo" href="#inicio" aria-current="page">Início</a>
+        <a href="#acervo">Acervo</a>
+        <a href="#sobre-biblioteca">Sobre a biblioteca</a>
+        <a href="#minha-estante">Minha estante</a>
+      </nav>
+
+      <button class="perfil" type="button" aria-label="Perfil do usuário">
+        <span>Nome do Usuário</span>
+        <img src="../utils/perfil.png" alt="" />
+      </button>
+    </header>
+
+    <main>
+      <section class="acervo" id="acervo" aria-labelledby="titulo-acervo">
+        <div class="filtros" role="group" aria-label="Filtrar livros por categoria">
+          <span class="filtros-legenda">Explore por categoria</span>
+          <button class="filtro ativo" type="button" data-category="todos" aria-pressed="true">Todos</button>
+          <button class="filtro" type="button" data-category="literatura" aria-pressed="false">Literatura</button>
+          <button class="filtro" type="button" data-category="romance" aria-pressed="false">Romance</button>
+          <button class="filtro" type="button" data-category="fantasia" aria-pressed="false">Fantasia</button>
+          <button class="filtro" type="button" data-category="ciencias" aria-pressed="false">Ciências</button>
+          <button class="filtro" type="button" data-category="historia" aria-pressed="false">História</button>
+          <button class="filtro" type="button" data-category="infantil" aria-pressed="false">Infantil</button>
+        </div>
+
+        <h1 id="titulo-acervo">Hoje a indicação é quente... prepare-se para mergulhar de cabeça</h1>
+
+        <div class="livros" aria-live="polite">
+          <article class="cartao-livro" data-categories="literatura fantasia infantil">
+            <img
+              class="capa-livro"
+              src="../utils/HPPedraFilosofal.png"
+              alt="Capa de Harry Potter e a Pedra Filosofal"
+            />
+            <h2>Harry Potter e a Pedra Filosofal</h2>
+            <p>J. K. Rowling</p>
+            <button
+              class="botao-livro"
+              type="button"
+              data-title="Harry Potter e a Pedra Filosofal"
+              data-author="J. K. Rowling"
+              data-cover="../utils/HPPedraFilosofal.png"
+            >Ver livro</button>
+          </article>
+
+          <article class="cartao-livro" data-categories="literatura fantasia infantil">
+            <img
+              class="capa-livro"
+              src="../utils/HPReliqueasDaMorte.png"
+              alt="Capa de Harry Potter e as Relíquias da Morte"
+            />
+            <h2>Harry Potter e as Relíquias da Morte</h2>
+            <p>J. K. Rowling</p>
+            <button
+              class="botao-livro"
+              type="button"
+              data-title="Harry Potter e as Relíquias da Morte"
+              data-author="J. K. Rowling"
+              data-cover="../utils/HPReliqueasDaMorte.png"
+            >Ver livro</button>
+          </article>
+
+          <article class="cartao-livro" data-categories="literatura historia">
+            <img
+              class="capa-livro"
+              src="../utils/SunTzu.png"
+              alt="Capa de A Arte da Guerra, de Sun Tzu"
+            />
+            <h2>A Arte da Guerra</h2>
+            <p>Sun Tzu</p>
+            <button
+              class="botao-livro"
+              type="button"
+              data-title="A Arte da Guerra"
+              data-author="Sun Tzu"
+              data-cover="../utils/SunTzu.png"
+            >Ver livro</button>
+          </article>
+
+          <article class="cartao-livro" data-categories="literatura historia">
+            <img
+              class="capa-livro"
+              src="../utils/SaoCipriano.png"
+              alt="Capa do Livro de São Cipriano"
+            />
+            <h2>O Livro de São Cipriano</h2>
+            <p>São Cipriano</p>
+            <button
+              class="botao-livro"
+              type="button"
+              data-title="O Livro de São Cipriano"
+              data-author="São Cipriano"
+              data-cover="../utils/SaoCipriano.png"
+            >Ver livro</button>
+          </article>
+        </div>
+        <p class="sem-resultados" hidden>Nenhum livro encontrado nesta categoria.</p>
+      </section>
+
+      <section class="sobre" id="sobre-biblioteca">
+        <h2>Sobre a biblioteca</h2>
+        <p>Um espaço para descobrir histórias, aprender e encontrar sua próxima leitura favorita.</p>
+      </section>
+
+      <section class="estante" id="minha-estante">
+        <h2>Minha estante</h2>
+        <p>Suas leituras favoritas começam com uma nova descoberta. Explore o acervo para escolher um livro.</p>
+      </section>
+    </main>
+
+    <dialog class="detalhe-livro" aria-labelledby="detalhe-titulo">
+      <button class="fechar-detalhe" type="button" aria-label="Fechar detalhes">&times;</button>
+      <img class="detalhe-capa" src="" alt="" />
+      <div>
+        <h2 id="detalhe-titulo"></h2>
+        <p class="detalhe-autor"></p>
+        <p>Uma leitura esperando para ser descoberta. Encontre este título no acervo da biblioteca.</p>
+      </div>
+    </dialog>
+  </body>
+</html>
