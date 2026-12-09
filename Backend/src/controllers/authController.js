@@ -71,6 +71,9 @@ async function login(req, res) {
             });
         };
 
+        console.log("process.env.JWT_SECRET:", process.env.JWT_SECRET);
+        console.log("process.env.JWT_EXPIRES_IN:", process.env.JWT_EXPIRES_IN);
+
         const token = jwt.sign(
             {tipo: usuario.tipo},
             process.env.JWT_SECRET,

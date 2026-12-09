@@ -1,8 +1,9 @@
 const livrosModel = require("../models/livrosModel");
+
 const buscarLivros = async (req, res) => {
     const livros = await livrosModel.buscarTodos();
 
-    res.json(livros);
+    return res.json(livros);
 };
 
 const buscarLivroPorId = async (req, res) => {
@@ -16,7 +17,7 @@ const buscarLivroPorId = async (req, res) => {
         });
     }
 
-    res.json(livro);
+    return res.json(livro);
 };
 
 const criarLivro = async (req, res) => {
@@ -36,7 +37,7 @@ const criarLivro = async (req, res) => {
         sinopse
     );
 
-    res.status(201).json(livro);
+    return res.status(201).json(livro);
 };
 
 const editarLivro = async (req, res) => {
@@ -67,7 +68,7 @@ const editarLivro = async (req, res) => {
         sinopse
     );
 
-    res.json(livroAtualizado);
+    return res.json(livroAtualizado);
 };
 
 const excluirLivro = async (req, res) => {
@@ -83,7 +84,7 @@ const excluirLivro = async (req, res) => {
 
     await livrosModel.excluir(id);
 
-    res.json({
+    return res.json({
         mensagem: "Livro removido com sucesso"
     });
 };
